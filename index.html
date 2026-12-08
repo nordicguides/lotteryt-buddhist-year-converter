@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thai Buddhist Era Year Converter – LotteryT</title>
+<meta name="description" content="Convert years and dates between the Western Common Era (CE) and the Thai Buddhist Era (BE = CE + 543). Free converter from LotteryT.">
+<meta name="robots" content="index,follow">
+<link rel="icon" href="favicon.png" type="image/png">
+<style>
+:root{--acc:#e0459a;--acc-d:#b52a7a;--acc-l:#fdebf5;--purple:#9a52e0;--orange:#ff9a5c;--ink:#14121c;--black:#07070f;--paper:#f7f5fb;--muted:#615c70;--line:#e0dbe8;--white:#fff;--ok:#1f7a3a;--okbg:#e8f6ec;--err:#9b1c1c}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,"Prompt","Noto Sans Thai","Sarabun",sans-serif}
+header{background:var(--black);color:#f5f4fb;padding:14px 20px;border-bottom:4px solid transparent;border-image:linear-gradient(90deg,var(--purple),var(--acc),var(--orange)) 1}
+header .wrap,main,footer .wrap{max-width:760px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;color:#f5f4fb;text-decoration:none;font-size:1.05rem}
+.brand img{width:36px;height:36px;border-radius:8px;display:block}
+main{padding:28px 20px 56px}
+h1{font-size:1.65rem;line-height:1.25;margin:0 0 10px}
+h2{font-size:1.15rem;margin:0 0 10px}
+.lead{color:var(--muted);margin:0 0 22px}
+.card{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:18px;margin:0 0 18px}
+.grid{display:grid;gap:14px}
+@media(min-width:620px){.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:1fr 1fr 1fr}.g4{grid-template-columns:1fr 1fr}}
+label{display:block;font-size:.82rem;font-weight:700;margin:0 0 6px}
+.hint{display:block;font-weight:500;color:var(--muted);font-size:.78rem;margin-top:2px}
+input[type=number],input[type=text],input[type=date],select{width:100%;font:16px/1.4 inherit;font-family:inherit;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+input.digits{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.25em;font-size:1.2rem}
+input:focus,select:focus{outline:2px solid var(--acc);outline-offset:1px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0 0}
+button{appearance:none;border:0;border-radius:10px;padding:12px 18px;font:700 16px/1.2 inherit;font-family:inherit;cursor:pointer}
+button.main{background:linear-gradient(90deg,var(--purple),var(--acc),var(--orange));color:#fff}
+button.sec{background:#ece8f2;color:var(--ink)}
+button:focus{outline:2px solid var(--acc-d);outline-offset:2px}
+#result{display:none}#result.show{display:block}
+.figs{display:grid;gap:10px;margin:0 0 12px}
+@media(min-width:540px){.figs{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}}
+.fig{background:var(--paper);border-radius:10px;padding:12px 14px}
+.fig.hl{background:var(--acc-l);border:1px solid #f3c4df}
+.fig .k{display:block;font-size:.78rem;color:var(--muted)}
+.fig .v{display:block;font-size:1.3rem;font-weight:750;margin-top:2px;font-variant-numeric:tabular-nums}
+.note{font-size:.9rem;color:var(--muted);margin:0 0 8px}
+.error{color:var(--err);font-size:.92rem}
+table{width:100%;border-collapse:collapse;font-size:.95rem}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+td.num,th.num{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.08em}
+.ok{color:var(--ok);font-weight:700}
+.no{color:var(--muted)}
+.pill{display:inline-block;border-radius:999px;padding:2px 10px;font-size:.82rem;font-weight:700}
+.pill.ok{background:var(--okbg)}
+.pill.no{background:#efedf3}
+a{color:var(--acc-d)}
+a.home{display:inline-block;margin-top:4px;font-weight:700}
+footer{border-top:1px solid var(--line);padding:18px 20px 28px;color:var(--muted);font-size:.88rem}
+</style>
+</head>
+<body>
+<header><div class="wrap"><span class="brand"><img src="favicon.png" width="36" height="36" alt="">LotteryT</span></div></header>
+<main>
+<h1>Thai Buddhist Era Year Converter</h1>
+<p class="lead">Convert between the Western (Common Era) year and the Thai Buddhist Era year, and see a full date written the Thai way.</p>
+
+<div class="card">
+  <h2>1. Convert a year</h2>
+  <div class="grid g2">
+    <div><label for="ce">Common Era year (CE / AD) <span class="hint">e.g. 2026</span></label>
+      <input id="ce" type="text" inputmode="numeric" maxlength="4" autocomplete="off"></div>
+    <div><label for="be">Buddhist Era year (BE, พ.ศ.) <span class="hint">e.g. 2569</span></label>
+      <input id="be" type="text" inputmode="numeric" maxlength="4" autocomplete="off"></div>
+  </div>
+</div>
+<div class="card">
+  <h2>2. Convert a full date <span class="hint">Optional</span></h2>
+  <div class="grid g2">
+    <div><label for="dt">Date (Western calendar)</label><input id="dt" type="date"></div>
+  </div>
+  <div id="dtout" style="margin-top:12px" aria-live="polite"></div>
+</div>
+<div class="card">
+  <h2>Why years differ</h2>
+  <p>Thailand commonly uses the Buddhist Era (BE) for years. The BE year is 543 years ahead of the Common Era (CE) year, so BE = CE + 543 and CE = BE − 543. The Thai version of LotteryT shows the 1 December 2026 draw as 1 December 2569.</p>
+</div>
+
+<p class="note">Year conversion only: Buddhist Era = Common Era + 543.</p>
+<p>See the latest Thai lottery results on <a class="home" href="https://lotteryt.com/en/">LotteryT</a> · Thai version: <a class="home" href="https://lotteryt.com/" lang="th">ผลสลากกินแบ่งรัฐบาล</a></p>
+</main>
+<footer><div class="wrap">A free tool from LotteryT. Everything is calculated in your browser; nothing is sent to a server. LotteryT is not affiliated with the Thai Government Lottery Office. Results are for informational purposes only.</div></footer>
+<script>
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+function digitsOnly(v){return String(v||'').replace(/\D/g,'');}
+function bindDigits(ids){ids.forEach(id=>{const el=document.getElementById(id);el.addEventListener('input',()=>{const p=el.selectionStart;const before=el.value.length;el.value=digitsOnly(el.value).slice(0,el.maxLength>0?el.maxLength:undefined);try{el.setSelectionRange(p-(before-el.value.length),p-(before-el.value.length));}catch(e){}});});}
+
+bindDigits(['ce','be']);
+const ce=document.getElementById('ce'),beE=document.getElementById('be');
+ce.addEventListener('input',()=>{beE.value=ce.value?String(parseInt(ce.value,10)+543):'';});
+beE.addEventListener('input',()=>{ce.value=beE.value?String(parseInt(beE.value,10)-543):'';});
+ce.value='2026';beE.value='2569';
+const MON=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const WD=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+const THM=['มกราคม','กุมภาพันธ์','มีนาคม','เมษายน','พฤษภาคม','มิถุนายน','กรกฎาคม','สิงหาคม','กันยายน','ตุลาคม','พฤศจิกายน','ธันวาคม'];
+const THD=['๐','๑','๒','๓','๔','๕','๖','๗','๘','๙'];
+function thaiDigits(s){return String(s).replace(/\d/g,d=>THD[+d]);}
+document.getElementById('dt').addEventListener('change',e=>{
+  const v=e.target.value;const o=document.getElementById('dtout');
+  const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(v||'');
+  if(!m){o.innerHTML='';return;}
+  const d=new Date(+m[1],+m[2]-1,+m[3]);const bey=d.getFullYear()+543;
+  o.innerHTML='<div class="figs">'+
+   '<div class="fig"><span class="k">Western (CE)</span><span class="v">'+WD[d.getDay()]+', '+d.getDate()+' '+MON[d.getMonth()]+' '+d.getFullYear()+'</span></div>'+
+   '<div class="fig hl"><span class="k">Thai date, Buddhist Era</span><span class="v" lang="th">'+d.getDate()+' '+THM[d.getMonth()]+' '+bey+'</span></div>'+
+   '<div class="fig"><span class="k">Thai numerals</span><span class="v" lang="th">'+thaiDigits(d.getDate())+' '+THM[d.getMonth()]+' '+thaiDigits(bey)+'</span></div></div>';
+});
+
+</script>
+</body>
+</html>
